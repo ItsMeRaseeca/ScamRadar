@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: scamradar-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt && python -m nltk.downloader stopwords wordnet omw-1.4
+    startCommand: python -m scamradar_backend.main
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        value: "*"

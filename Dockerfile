@@ -31,8 +31,8 @@ EXPOSE 8000
 
 # Health check probe
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:8000/health || exit 1
+    CMD curl -f http://localhost:${PORT:-8000}/health || exit 1
 
-# Start FastAPI application
-CMD ["uvicorn", "scamradar_backend.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+# Start FastAPI application (binds dynamically to $PORT, default 8000)
+CMD ["python", "-m", "scamradar_backend.main"]
 
